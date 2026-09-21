@@ -16,20 +16,7 @@ class MainActivity : ComponentActivity() {
         enableEdgeToEdge()
         setContent {
             CSC402Lab3Theme {
-                Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
-                    val sampleStudent = Student(
-                        name = "Dalia Bakheet Aldosari",
-                        program = "Computer Science • Level 4",
-                        gpa = "4.62",
-                        email = "2240001234@iau.edu.sa",
-                        city = "Jubail, Eastern Province"
-                    )
-
-                    StudentCard(
-                        student = sampleStudent,
-                        modifier = Modifier.padding(innerPadding)
-                    )
-                }
+                ProfileScreen()
             }
         }
     }
