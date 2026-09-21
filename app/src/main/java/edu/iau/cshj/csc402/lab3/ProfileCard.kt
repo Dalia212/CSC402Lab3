@@ -27,8 +27,8 @@ import androidx.compose.ui.unit.sp
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.ui.draw.clip
-
-
+import android.content.res.Configuration
+import edu.iau.cshj.csc402.lab3.ui.theme.CSC402Lab3Theme
 
 
 // Task 1: Data Class
@@ -134,18 +134,21 @@ fun StudentCard(
 }
 
 // Task 1: Private Preview Function
-@Preview(showBackground = true)
+@Preview(name = "Light", showBackground = true)
+@Preview(
+    name = "Dark",
+    showBackground = true,
+    uiMode = Configuration.UI_MODE_NIGHT_YES
+)
 @Composable
 private fun StudentCardPreview() {
-    val sampleStudent = Student(
-        name = "Dalia Bakheet Aldosari",
-        program = "Computer Science • Level 4",
+    val sampleStudent = Student( name = "Dalia Bakheet Aldosari",
+        program = "Computer Science · Level 4",
         gpa = "4.62",
         email = "2240001234@iau.edu.sa",
         city = "Jubail, Eastern Province"
     )
-
-    MaterialTheme {
+    CSC402Lab3Theme {
         StudentCard(student = sampleStudent)
     }
 }
